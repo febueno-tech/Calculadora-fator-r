@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Calculadora Tributária - Dentista ME</title>
+<style>
+body { font-family: Arial; max-width: 500px; margin: auto; padding: 20px; }
+input { width: 100%; padding: 8px; margin-bottom: 10px; }
+button { padding: 10px; width: 100%; background: black; color: white; }
+.box { background: #f2f2f2; padding: 15px; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h2>Calculadora Tributária Odontológica</h2>
+
+<label>Faturamento mensal (R$):</label>
+<input type="number" id="fatMensal">
+
+<label>Faturamento anual acumulado (R$):</label>
+<input type="number" id="fatAnual">
+
+<button onclick="calcular()">Calcular</button>
+
+<div class="box" id="saida"></div>
+
+<script>
+function calcular() {
+    let f = Number(document.getElementById("fatMensal").value);
+    let fa = Number(document.getElementById("fatAnual").value);
+
+    let salario = 2900;
+    let fgts = 232;
+    let pro;
+
+    if (f <= 20000) pro = 2000;
+    else pro = Math.round((0.28 * f - salario - fgts) / 1.31);
+
+    let inss11 = pro * 0.11;
+    let inss20 = pro * 0.20;
+    let das = fa <= 180000 ? f * 0.06 : f * 0.0821;
+    let total = das + inss11 + inss20 + fgts;
+
+    document.getElementById("saida").innerHTML = `
+        <strong>Pró-labore:</strong> R$ ${pro.toFixed(2)}<br>
+        <strong>INSS Sócio (11%):</strong> R$ ${inss11.toFixed(2)}<br>
+        <strong>INSS Patronal (20%):</strong> R$ ${inss20.toFixed(2)}<br>
+        <strong>FGTS Funcionária:</strong> R$ ${fgts.toFixed(2)}<br>
+        <strong>DAS ( ${das.toFixed(2)}<br>
+        <strong>Total de impostos:</strong> R$ ${total.toFixed(2)}
+    `;
+}
+</script>
+
+</body>
+</html>
